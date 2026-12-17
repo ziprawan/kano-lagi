@@ -1,0 +1,8 @@
+build/
+logs/
+json/
+tmp/
+secrets/
+.env
+*.log
+*.exe

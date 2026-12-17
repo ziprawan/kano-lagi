@@ -1,0 +1,13 @@
+.git
+.gitignore
+.env
+build
+logs
+json
+tmp
+secrets
+*.exe
+*.log
+README.md
+Makefile
+docker-compose.yml
