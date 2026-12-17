@@ -82,7 +82,8 @@ func run() error {
 	sticker.New(cfg.FFmpegPath, cfg.FFprobePath).Register(botRouter)
 	sawit.New(db).Register(botRouter)
 	wordle.New(db).Register(botRouter)
-	academic.New(db, cfg.PddiktiKey, cfg.PddiktiIV).Register(botRouter)
+	acadFeat := academic.New(db, waClient, cfg.OwnerJID, cfg.PddiktiKey, cfg.PddiktiIV, cfg.EdunexToken, log)
+	acadFeat.Register(botRouter)
 
 	sixFeat := six.New(db, waClient, cfg.OwnerJID, log)
 	sixFeat.Register(botRouter)
@@ -98,6 +99,9 @@ func run() error {
 	sched := platform.NewScheduler(rootCtx, log)
 	if err := sixFeat.Scheduler().RegisterJobs(sched, cfg.SixSyncCron); err != nil {
 		return fmt.Errorf("daftarkan cron SIX: %w", err)
+	}
+	if err := acadFeat.RegisterJobs(sched, cfg.EdunexSyncCron); err != nil {
+		return fmt.Errorf("daftarkan cron sinkronisasi mahasiswa: %w", err)
 	}
 
 	if err := waClient.ConnectOrLogin(rootCtx); err != nil {

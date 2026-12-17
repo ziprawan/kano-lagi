@@ -8,7 +8,8 @@ RUN go mod download
 
 COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-w -s" -o /out/bot ./cmd/bot \
- && CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-w -s" -o /out/migrate ./cmd/migrate
+ && CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-w -s" -o /out/migrate ./cmd/migrate \
+ && CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-w -s" -o /out/seed ./cmd/seed
 
 FROM alpine:3
 
@@ -18,6 +19,7 @@ RUN apk add --no-cache ca-certificates tzdata ffmpeg \
 WORKDIR /app
 COPY --from=builder /out/bot /app/bot
 COPY --from=builder /out/migrate /app/migrate
+COPY --from=builder /out/seed /app/seed
 
 USER kano
 

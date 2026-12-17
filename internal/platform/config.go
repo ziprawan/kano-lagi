@@ -30,6 +30,8 @@ type Config struct {
 	PddiktiIV           []byte
 	SixCookie           string
 	SixSyncCron         string // "off" disables hourly sync
+	EdunexToken         string
+	EdunexSyncCron      string // "off" disables twice-monthly student sync
 	FFmpegPath          string
 	FFprobePath         string
 	DBMaxConns          int32
@@ -82,6 +84,11 @@ func LoadConfig() (*Config, error) {
 		sixSyncCron = "0 * * * *"
 	}
 
+	edunexSyncCron := strings.TrimSpace(os.Getenv("EDUNEX_SYNC_CRON"))
+	if edunexSyncCron == "" {
+		edunexSyncCron = "0 3 1,16 * *"
+	}
+
 	ffmpegPath := strings.TrimSpace(os.Getenv("FFMPEG_PATH"))
 	if ffmpegPath == "" {
 		ffmpegPath = "ffmpeg"
@@ -113,6 +120,8 @@ func LoadConfig() (*Config, error) {
 		PddiktiIV:           pddiktiIV,
 		SixCookie:           strings.TrimSpace(os.Getenv("SIX_COOKIE")),
 		SixSyncCron:         sixSyncCron,
+		EdunexToken:         strings.TrimSpace(os.Getenv("EDUNEX_TOKEN")),
+		EdunexSyncCron:      edunexSyncCron,
 		FFmpegPath:          ffmpegPath,
 		FFprobePath:         ffprobePath,
 		DBMaxConns:          int32(dbMaxConns),

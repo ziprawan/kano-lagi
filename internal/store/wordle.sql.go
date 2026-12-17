@@ -39,6 +39,61 @@ func (q *Queries) AppendWordleGuess(ctx context.Context, arg AppendWordleGuessPa
 	return i, err
 }
 
+const bulkUpsertWordleWords = `-- name: BulkUpsertWordleWords :execrows
+INSERT INTO wordle_words (word, points, lang, is_target)
+SELECT unnest($1::text[]),
+       unnest($2::integer[]),
+       $3::text,
+       unnest($4::boolean[])
+ON CONFLICT (word, lang) DO UPDATE
+SET is_target = wordle_words.is_target OR EXCLUDED.is_target,
+    points = EXCLUDED.points
+WHERE wordle_words.is_target IS DISTINCT FROM (wordle_words.is_target OR EXCLUDED.is_target)
+   OR wordle_words.points IS DISTINCT FROM EXCLUDED.points
+`
+
+type BulkUpsertWordleWordsParams struct {
+	Words     []string
+	Points    []int32
+	Lang      string
+	IsTargets []bool
+}
+
+// BulkUpsertWordleWords expects callers to pass uppercased, deduplicated 5-letter
+// ASCII words (merging is_target with OR beforehand) so PostgreSQL never hits
+// "ON CONFLICT DO UPDATE command cannot affect row a second time".
+func (q *Queries) BulkUpsertWordleWords(ctx context.Context, arg BulkUpsertWordleWordsParams) (int64, error) {
+	result, err := q.db.Exec(ctx, bulkUpsertWordleWords,
+		arg.Words,
+		arg.Points,
+		arg.Lang,
+		arg.IsTargets,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const countWordleWords = `-- name: CountWordleWords :one
+SELECT COUNT(*)::bigint AS total,
+       COUNT(*) FILTER (WHERE is_target)::bigint AS targets
+FROM wordle_words
+WHERE lang = $1
+`
+
+type CountWordleWordsRow struct {
+	Total   int64
+	Targets int64
+}
+
+func (q *Queries) CountWordleWords(ctx context.Context, lang string) (CountWordleWordsRow, error) {
+	row := q.db.QueryRow(ctx, countWordleWords, lang)
+	var i CountWordleWordsRow
+	err := row.Scan(&i.Total, &i.Targets)
+	return i, err
+}
+
 const findWordleWordByUpper = `-- name: FindWordleWordByUpper :one
 SELECT id, word, points, lang, is_target
 FROM wordle_words

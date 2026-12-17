@@ -50,3 +50,24 @@ SET guesses = array_append(guesses, $2::text),
 WHERE id = $1
   AND coalesce(array_length(guesses, 1), 0) < 6
 RETURNING id, contact_id, word_id, play_date, guesses, created_at, updated_at;
+
+-- BulkUpsertWordleWords expects callers to pass uppercased, deduplicated 5-letter
+-- ASCII words (merging is_target with OR beforehand) so PostgreSQL never hits
+-- "ON CONFLICT DO UPDATE command cannot affect row a second time".
+-- name: BulkUpsertWordleWords :execrows
+INSERT INTO wordle_words (word, points, lang, is_target)
+SELECT unnest(@words::text[]),
+       unnest(@points::integer[]),
+       @lang::text,
+       unnest(@is_targets::boolean[])
+ON CONFLICT (word, lang) DO UPDATE
+SET is_target = wordle_words.is_target OR EXCLUDED.is_target,
+    points = EXCLUDED.points
+WHERE wordle_words.is_target IS DISTINCT FROM (wordle_words.is_target OR EXCLUDED.is_target)
+   OR wordle_words.points IS DISTINCT FROM EXCLUDED.points;
+
+-- name: CountWordleWords :one
+SELECT COUNT(*)::bigint AS total,
+       COUNT(*) FILTER (WHERE is_target)::bigint AS targets
+FROM wordle_words
+WHERE lang = $1;

@@ -5,14 +5,18 @@ package academic
 import (
 	"context"
 	"fmt"
+	"log/slog"
 	"net/http"
 	"strconv"
 	"strings"
 	"time"
 
+	"go.mau.fi/whatsmeow/types"
+
 	"kano/internal/bot"
 	"kano/internal/platform"
 	"kano/internal/store"
+	"kano/internal/wa"
 )
 
 const (
@@ -20,20 +24,34 @@ const (
 	maxStudentShown = 100
 )
 
-// Feature owns .nim and .pddikti commands.
+// Feature owns .nim, .pddikti, and the scheduled Edunex student directory sync.
 type Feature struct {
-	db         *store.DB
-	http       *http.Client
-	pddiktiKey []byte
-	pddiktiIV  []byte
+	db          *store.DB
+	wa          *wa.Client
+	ownerJID    types.JID
+	http        *http.Client
+	pddiktiKey  []byte
+	pddiktiIV   []byte
+	log         *slog.Logger
+	studentSync *StudentSyncer
 }
 
-func New(db *store.DB, pddiktiKey, pddiktiIV []byte) *Feature {
+func New(db *store.DB, waClient *wa.Client, ownerJID types.JID, pddiktiKey, pddiktiIV []byte, edunexToken string, log *slog.Logger) *Feature {
+	if log == nil {
+		log = slog.Default()
+	}
 	return &Feature{
 		db:         db,
+		wa:         waClient,
+		ownerJID:   ownerJID,
 		http:       platform.NewHTTPClient(15 * time.Second),
 		pddiktiKey: pddiktiKey,
 		pddiktiIV:  pddiktiIV,
+		log:        log.With("component", "academic"),
+		studentSync: NewStudentSyncer(db, StudentSyncOptions{
+			Token:     edunexToken,
+			PageDelay: DefaultSyncPageDelay,
+		}, log),
 	}
 }
 

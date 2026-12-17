@@ -10,6 +10,7 @@ Bot WhatsApp publik berbahasa Indonesia berbasis **Go 1.27**, `whatsmeow`, **Pos
 cmd/
   bot/main.go               # Entrypoint bot (wiring, WA connect, cron, graceful shutdown)
   migrate/main.go           # CLI migrasi goose tertanam (up/down/status/create/reset)
+  seed/main.go              # CLI seeding/sinkronisasi on-demand (wordle & students Edunex)
 db/
   migrations/               # Migrasi SQL berversi (jangan edit file yang sudah diterapkan!)
   queries/                  # Query SQL polos yang dibaca oleh sqlc (1 file per domain)
@@ -23,9 +24,9 @@ internal/
     identity/               # Sinkronisasi kontak, grup, peserta + cache & perintah .rg
     sticker/                # .stk (statis/animasi), .stkline (LINE Store), WebP EXIF builder
     viewonce/               # .vo + approval lewat reaksi emoji
-    academic/               # .nim (ITB) & .pddikti
+    academic/               # .nim (ITB), .pddikti, & sinkronisasi mahasiswa Edunex terjadwal
     sawit/                  # Game grup .sawit (grow, attack, transfer, leaderboard, stat)
-    wordle/                 # Game .wordle harian (5 huruf Inggris, papan JPEG)
+    wordle/                 # Game .wordle harian (5 huruf Inggris, papan JPEG, seeder WordFinderAPI)
     utility/                # .confess/.confesstarget, .enable/.disable, .ta, .redirect
     six/                    # .six (follow/unfollow/list/reminder/unreminder/update), .resolve-subject, & cron
 ```
@@ -34,7 +35,7 @@ internal/
 
 ## Menjalankan dengan Docker Compose (Disarankan untuk VPS)
 
-1. Salin `.env.example` menjadi `.env` lalu isi `OWNER_JID` (dan opsional `POSTGRES_PASSWORD`, `PDDIKTI_KEY`, `PDDIKTI_IV`, `SIX_COOKIE`):
+1. Salin `.env.example` menjadi `.env` lalu isi `OWNER_JID` (dan opsional `POSTGRES_PASSWORD`, `PDDIKTI_KEY`, `PDDIKTI_IV`, `SIX_COOKIE`, `EDUNEX_TOKEN`):
    ```bash
    cp .env.example .env
    ```
@@ -68,6 +69,7 @@ go vet ./...
 go test -v ./...
 go build -o build/bot.exe ./cmd/bot
 go build -o build/migrate.exe ./cmd/migrate
+go build -o build/seed.exe ./cmd/seed
 ```
 
 ---
@@ -113,17 +115,32 @@ Aturan emas: **jangan pernah mengedit file SQL migrasi yang sudah pernah dijalan
 
 ---
 
-## Seeding Data Manual & Cookie SIX
+## Seeding Data, Sinkronisasi Edunex & Cookie SIX
 
-Tiga tabel referensi berikut **tidak di-seed otomatis** oleh bot agar Anda punya kendali penuh atas sumber datanya:
-- `students` — sumber data `.nim`
-- `wordle_words` — daftar kata 5 huruf bahasa Inggris (`lang = 'en'`, `is_target = true` untuk kata harian) untuk `.wordle`
-- `six_subject_map` — pemetaan `(code, subject_id)` mata kuliah ITB untuk `.six update` (juga dapat ditambah langsung via `.resolve-subject KODE=ID`)
-
-Contoh impor CSV menggunakan `psql` di dalam container Postgres:
+### 1. Daftar Kata Wordle (`wordle_words`)
+Jalankan CLI `seed wordle` (mengambil daftar kata umum 5 huruf + kata target `dictionary=wordle` dari WordFinderAPI secara langsung, menormalkan ke huruf kapital, dan melakukan bulk upsert idempoten):
 ```bash
-docker compose exec -T postgres psql -U kano -d kano -c "\copy students(id,nim,name,custom_name,major,faculty) FROM STDIN CSV HEADER" < students.csv
+# Melalui Docker Compose (on-demand, tidak berjalan otomatis saat `docker compose up`)
+docker compose run --rm seed wordle
+
+# Atau lokal
+go run ./cmd/seed wordle
 ```
+Flag opsional: `--targets-only`, `--dict <nama>`, `--words-file <path>`, `--targets-file <path>`, `--delay 200ms`, `--dry-run`. Jika `--words-file` atau `--targets-file` diberikan, proses berjalan sepenuhnya offline dari file `.txt`/`.json` atau direktori `.json` tersebut.
+
+### 2. Data Mahasiswa ITB (`students` via Edunex)
+Bot menyinkronkan direktori mahasiswa dari Edunex (`/course/users`, berikut metadata `/course/majors` & `/course/faculties` dengan cadangan peta jurusan tertanam) secara otomatis **setiap tanggal 1 dan 16 pukul 03:00 WIB** (`EDUNEX_SYNC_CRON="0 3 1,16 * *"`, ubah ke `"off"` untuk menonaktifkan):
+- Simpan JWT Edunex di `.env` sebagai `EDUNEX_TOKEN` (mendukung dengan atau tanpa awalan `Bearer `; tidak disimpan di database).
+- Jika terjadi galat autentikasi (`HTTP 401/403`), bot langsung mengirim peringatan DM ke `OWNER_JID`. Bot juga mengirim pengingat pembaruan 30 hari sebelum klaim `exp` JWT kedaluwarsa.
+- Untuk menjalankan sinkronisasi secara manual kapan saja:
+  ```bash
+  docker compose run --rm seed students
+  # atau lokal:
+  go run ./cmd/seed students
+  ```
+
+### 3. Pemetaan Matkul SIX (`six_subject_map`) & Cookie SIX
+`six_subject_map` saat ini belum di-seed otomatis dan direncanakan untuk di-scrape langsung bersama scraper jadwal SIX pada pembaruan berikutnya (tetap dapat ditambah manual via `.resolve-subject KODE=ID`).
 
 Untuk mengatur atau memperbarui cookie SIX (`khongguan`), kirim perintah ini lewat **chat pribadi (DM)** dari akun `OWNER_JID`:
 ```text

@@ -451,6 +451,32 @@ func (q *Queries) ListSixFollowersByJID(ctx context.Context, jid string) ([]List
 	return items, nil
 }
 
+const listSixMajors = `-- name: ListSixMajors :many
+SELECT id, name, faculty
+FROM six_majors
+ORDER BY id ASC
+`
+
+func (q *Queries) ListSixMajors(ctx context.Context) ([]SixMajor, error) {
+	rows, err := q.db.Query(ctx, listSixMajors)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []SixMajor{}
+	for rows.Next() {
+		var i SixMajor
+		if err := rows.Scan(&i.ID, &i.Name, &i.Faculty); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listSixRemindersByJID = `-- name: ListSixRemindersByJID :many
 SELECT r.id, r.subject_class_id, r.anchor_at_end, r.offset_minutes,
        sc.class_number, s.code AS subject_code, s.name AS subject_name

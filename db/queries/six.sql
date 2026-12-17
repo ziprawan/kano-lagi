@@ -20,6 +20,11 @@ ON CONFLICT (id) DO UPDATE
 SET name = EXCLUDED.name,
     faculty = EXCLUDED.faculty;
 
+-- name: ListSixMajors :many
+SELECT id, name, faculty
+FROM six_majors
+ORDER BY id ASC;
+
 -- name: UpsertSixSemester :one
 INSERT INTO six_semesters (year, term)
 VALUES ($1, $2)

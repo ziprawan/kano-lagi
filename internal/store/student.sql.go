@@ -9,6 +9,118 @@ import (
 	"context"
 )
 
+const bulkUpsertStudents = `-- name: BulkUpsertStudents :execrows
+WITH incoming AS (
+    SELECT unnest($3::integer[]) AS id,
+           unnest($4::integer[]) AS nim,
+           unnest($5::text[]) AS name,
+           unnest($6::text[]) AS major,
+           unnest($7::text[]) AS faculty
+)
+INSERT INTO students (id, nim, name, major, faculty)
+SELECT i.id, i.nim, i.name, i.major, i.faculty
+FROM incoming i
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM students s
+    WHERE s.nim = i.nim AND s.id <> i.id
+)
+ON CONFLICT (id) DO UPDATE
+SET nim = EXCLUDED.nim,
+    name = EXCLUDED.name,
+    major = CASE
+        WHEN EXCLUDED.major <> $1::text
+             OR students.major IN ('', $1::text)
+        THEN EXCLUDED.major
+        ELSE students.major
+    END,
+    faculty = CASE
+        WHEN EXCLUDED.faculty <> $2::text
+             OR students.faculty IN ('', $2::text)
+        THEN EXCLUDED.faculty
+        ELSE students.faculty
+    END
+WHERE students.nim IS DISTINCT FROM EXCLUDED.nim
+   OR students.name IS DISTINCT FROM EXCLUDED.name
+   OR students.major IS DISTINCT FROM (
+        CASE
+            WHEN EXCLUDED.major <> $1::text
+                 OR students.major IN ('', $1::text)
+            THEN EXCLUDED.major
+            ELSE students.major
+        END
+      )
+   OR students.faculty IS DISTINCT FROM (
+        CASE
+            WHEN EXCLUDED.faculty <> $2::text
+                 OR students.faculty IN ('', $2::text)
+            THEN EXCLUDED.faculty
+            ELSE students.faculty
+        END
+      )
+`
+
+type BulkUpsertStudentsParams struct {
+	UnknownMajor   string
+	UnknownFaculty string
+	Ids            []int32
+	Nims           []int32
+	Names          []string
+	Majors         []string
+	Faculties      []string
+}
+
+// BulkUpsertStudents expects callers to deduplicate by both id and nim and sort
+// by id ascending. It skips rows whose nim already belongs to a different id,
+// preserves custom_name, never downgrades a known major/faculty to the unknown
+// placeholder, and skips no-op updates.
+func (q *Queries) BulkUpsertStudents(ctx context.Context, arg BulkUpsertStudentsParams) (int64, error) {
+	result, err := q.db.Exec(ctx, bulkUpsertStudents,
+		arg.UnknownMajor,
+		arg.UnknownFaculty,
+		arg.Ids,
+		arg.Nims,
+		arg.Names,
+		arg.Majors,
+		arg.Faculties,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const findStudentIDsByNIMs = `-- name: FindStudentIDsByNIMs :many
+SELECT id, nim
+FROM students
+WHERE nim = ANY($1::integer[])
+`
+
+type FindStudentIDsByNIMsRow struct {
+	ID  int32
+	Nim int32
+}
+
+func (q *Queries) FindStudentIDsByNIMs(ctx context.Context, nims []int32) ([]FindStudentIDsByNIMsRow, error) {
+	rows, err := q.db.Query(ctx, findStudentIDsByNIMs, nims)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []FindStudentIDsByNIMsRow{}
+	for rows.Next() {
+		var i FindStudentIDsByNIMsRow
+		if err := rows.Scan(&i.ID, &i.Nim); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const searchStudentsByNIMRange = `-- name: SearchStudentsByNIMRange :many
 SELECT id, nim, name, custom_name, major, faculty
 FROM students

@@ -1,0 +1,690 @@
+{
+  "100": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "Non Reguler Sarjana"
+  },
+  "101": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S1 - Matematika"
+  },
+  "102": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S1 - Fisika"
+  },
+  "103": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S1 - Astronomi"
+  },
+  "104": {
+    "faculty": "Sekolah Ilmu dan Teknologi Hayati",
+    "major": "S1 - Mikrobiologi"
+  },
+  "105": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S1 - Kimia"
+  },
+  "106": {
+    "faculty": "Sekolah Ilmu dan Teknologi Hayati",
+    "major": "S1 - Biologi"
+  },
+  "107": {
+    "faculty": "Sekolah Farmasi",
+    "major": "S1 - Sains dan Teknologi Farmasi"
+  },
+  "108": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S1 - Aktuaria"
+  },
+  "112": {
+    "faculty": "Sekolah Ilmu dan Teknologi Hayati",
+    "major": "S1 - Rekayasa Hayati"
+  },
+  "114": {
+    "faculty": "Sekolah Ilmu dan Teknologi Hayati",
+    "major": "S1 - Rekayasa Pertanian"
+  },
+  "115": {
+    "faculty": "Sekolah Ilmu dan Teknologi Hayati",
+    "major": "S1 - Rekayasa Kehutanan"
+  },
+  "116": {
+    "faculty": "Sekolah Farmasi",
+    "major": "S1 - Farmasi Klinik dan Komunitas"
+  },
+  "119": {
+    "faculty": "Sekolah Ilmu dan Teknologi Hayati",
+    "major": "S1 - Teknologi Pasca Panen"
+  },
+  "120": {
+    "faculty": "Fakultas Ilmu dan Teknologi Kebumian",
+    "major": "S1 - Teknik Geologi"
+  },
+  "121": {
+    "faculty": "Fakultas Teknik Pertambangan dan Perminyakan",
+    "major": "S1 - Teknik Pertambangan"
+  },
+  "122": {
+    "faculty": "Fakultas Teknik Pertambangan dan Perminyakan",
+    "major": "S1 - Teknik Perminyakan"
+  },
+  "123": {
+    "faculty": "Fakultas Teknik Pertambangan dan Perminyakan",
+    "major": "S1 - Teknik Geofisika"
+  },
+  "125": {
+    "faculty": "Fakultas Teknik Pertambangan dan Perminyakan",
+    "major": "S1 - Teknik Metalurgi"
+  },
+  "128": {
+    "faculty": "Fakultas Ilmu dan Teknologi Kebumian",
+    "major": "S1 - Meteorologi"
+  },
+  "129": {
+    "faculty": "Fakultas Ilmu dan Teknologi Kebumian",
+    "major": "S1 - Oseanografi"
+  },
+  "130": {
+    "faculty": "Fakultas Teknologi Industri",
+    "major": "S1 - Teknik Kimia"
+  },
+  "131": {
+    "faculty": "Fakultas Teknik Mesin dan Dirgantara",
+    "major": "S1 - Teknik Mesin"
+  },
+  "132": {
+    "faculty": "Sekolah Teknik Elektro dan Informatika",
+    "major": "S1 - Teknik Elektro"
+  },
+  "133": {
+    "faculty": "Fakultas Teknologi Industri",
+    "major": "S1 - Teknik Fisika"
+  },
+  "134": {
+    "faculty": "Fakultas Teknologi Industri",
+    "major": "S1 - Teknik Industri"
+  },
+  "135": {
+    "faculty": "Sekolah Teknik Elektro dan Informatika",
+    "major": "S1 - Teknik Informatika"
+  },
+  "136": {
+    "faculty": "Fakultas Teknik Mesin dan Dirgantara",
+    "major": "S1 - Teknik Dirgantara"
+  },
+  "137": {
+    "faculty": "Fakultas Teknik Mesin dan Dirgantara",
+    "major": "S1 - Teknik Material"
+  },
+  "143": {
+    "faculty": "Fakultas Teknologi Industri",
+    "major": "S1 - Teknik Pangan"
+  },
+  "144": {
+    "faculty": "Fakultas Teknologi Industri",
+    "major": "S1 - Manajemen Rekayasa"
+  },
+  "145": {
+    "faculty": "Fakultas Teknologi Industri",
+    "major": "S1 - Teknik Bioenergi dan Kemurgi"
+  },
+  "150": {
+    "faculty": "Fakultas Teknik Sipil dan Lingkungan",
+    "major": "S1 - Teknik Sipil"
+  },
+  "151": {
+    "faculty": "Fakultas Ilmu dan Teknologi Kebumian",
+    "major": "S1 - Teknik Geodesi dan Geomatika"
+  },
+  "152": {
+    "faculty": "Sekolah Arsitektur, Perencanaan dan Pengembangan Kebijakan",
+    "major": "S1 - Arsitektur"
+  },
+  "153": {
+    "faculty": "Fakultas Teknik Sipil dan Lingkungan",
+    "major": "S1 - Teknik Lingkungan"
+  },
+  "154": {
+    "faculty": "Sekolah Arsitektur, Perencanaan dan Pengembangan Kebijakan",
+    "major": "S1 - Perencanaan Wilayah dan Kota"
+  },
+  "155": {
+    "faculty": "Fakultas Teknik Sipil dan Lingkungan",
+    "major": "S1 - Teknik Kelautan"
+  },
+  "157": {
+    "faculty": "Fakultas Teknik Sipil dan Lingkungan",
+    "major": "S1 - Rekayasa Infrastruktur Lingkungan"
+  },
+  "158": {
+    "faculty": "Fakultas Teknik Sipil dan Lingkungan",
+    "major": "S1 - Teknik dan Pengelolaan Sumber Daya Air"
+  },
+  "160": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S1 - Tahap Tahun Pertama FMIPA"
+  },
+  "161": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "Tahap Tahun Pertama SITH - Program Sains"
+  },
+  "162": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "Tahap Tahun Pertama SF"
+  },
+  "163": {
+    "faculty": "Fakultas Ilmu dan Teknologi Kebumian",
+    "major": "S1 - Tahap Tahun Pertama FITB"
+  },
+  "164": {
+    "faculty": "Fakultas Teknik Pertambangan dan Perminyakan",
+    "major": "S1 - Tahap Tahun Pertama FTTM"
+  },
+  "165": {
+    "faculty": "Sekolah Teknik Elektro dan Informatika",
+    "major": "Tahap Tahun Pertama Stei - Rekayasa"
+  },
+  "166": {
+    "faculty": "Fakultas Teknik Sipil dan Lingkungan",
+    "major": "S1 - Tahap Tahun Pertama FTSL"
+  },
+  "167": {
+    "faculty": "Fakultas Teknologi Industri",
+    "major": "S1 - Tahap Tahun Pertama FTI"
+  },
+  "168": {
+    "faculty": "Fakultas Seni Rupa dan Desain",
+    "major": "S1 - Tahap Tahun Pertama FSRD"
+  },
+  "169": {
+    "faculty": "Fakultas Teknik Mesin dan Dirgantara",
+    "major": "S1 - Tahap Tahun Pertama FTMD"
+  },
+  "170": {
+    "faculty": "Fakultas Seni Rupa dan Desain",
+    "major": "S1 - Seni Rupa"
+  },
+  "172": {
+    "faculty": "Fakultas Seni Rupa dan Desain",
+    "major": "S1 - Kriya"
+  },
+  "173": {
+    "faculty": "Fakultas Seni Rupa dan Desain",
+    "major": "S1 - Desain Interior"
+  },
+  "174": {
+    "faculty": "Fakultas Seni Rupa dan Desain",
+    "major": "S1 - Desain Komunikasi Visual"
+  },
+  "175": {
+    "faculty": "Fakultas Seni Rupa dan Desain",
+    "major": "S1 - Desain Produk"
+  },
+  "179": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "Mata Kuliah Umum (MKU)"
+  },
+  "180": {
+    "faculty": "Sekolah Teknik Elektro dan Informatika",
+    "major": "S1 - Teknik Tenaga Listrik"
+  },
+  "181": {
+    "faculty": "Sekolah Teknik Elektro dan Informatika",
+    "major": "S1 - Teknik Telekomunikasi"
+  },
+  "182": {
+    "faculty": "Sekolah Teknik Elektro dan Informatika",
+    "major": "S1 - Sistem dan Teknologi Informasi"
+  },
+  "183": {
+    "faculty": "Sekolah Teknik Elektro dan Informatika",
+    "major": "S1 - Teknik Biomedis"
+  },
+  "190": {
+    "faculty": "Sekolah Bisnis dan Manajemen",
+    "major": "S1 - Manajemen"
+  },
+  "192": {
+    "faculty": "Sekolah Bisnis dan Manajemen",
+    "major": "S1 - Kewirausahaan"
+  },
+  "196": {
+    "faculty": "Sekolah Teknik Elektro dan Informatika",
+    "major": "Tahap Tahun Pertama STEI - Komputasi"
+  },
+  "197": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "Tahap Tahun Pertama SBM"
+  },
+  "198": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "Tahap Tahun Pertama SITH - Program Rekayasa"
+  },
+  "199": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "Tahap Tahun Pertama SAPPK"
+  },
+  "200": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "Non Reguler Magister"
+  },
+  "201": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S2 - Matematika"
+  },
+  "202": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S2 - Fisika"
+  },
+  "203": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S2 - Astronomi"
+  },
+  "205": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S2 - Kimia"
+  },
+  "206": {
+    "faculty": "Sekolah Ilmu dan Teknologi Hayati",
+    "major": "S2 - Biologi"
+  },
+  "207": {
+    "faculty": "Sekolah Farmasi",
+    "major": "S2 - Farmasi"
+  },
+  "208": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S2 - Aktuaria"
+  },
+  "209": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S2 - Sains Komputasi"
+  },
+  "211": {
+    "faculty": "Sekolah Ilmu dan Teknologi Hayati",
+    "major": "S2 - Bioteknologi"
+  },
+  "213": {
+    "faculty": "Sekolah Ilmu dan Teknologi Hayati",
+    "major": "S2 - Biomanajemen"
+  },
+  "217": {
+    "faculty": "Sekolah Farmasi",
+    "major": "S2 - Keolahragaan"
+  },
+  "218": {
+    "faculty": "Sekolah Farmasi",
+    "major": "S2 - Farmasi Industri"
+  },
+  "220": {
+    "faculty": "Fakultas Ilmu dan Teknologi Kebumian",
+    "major": "S2 - Teknik Geologi"
+  },
+  "221": {
+    "faculty": "Fakultas Teknik Pertambangan dan Perminyakan",
+    "major": "S2 - Rekayasa Pertambangan"
+  },
+  "222": {
+    "faculty": "Fakultas Teknik Pertambangan dan Perminyakan",
+    "major": "S2 - Teknik Perminyakan"
+  },
+  "223": {
+    "faculty": "Fakultas Teknik Pertambangan dan Perminyakan",
+    "major": "S2 - Teknik Geofisika"
+  },
+  "224": {
+    "faculty": "Fakultas Ilmu dan Teknologi Kebumian",
+    "major": "S2 - Sains Kebumian"
+  },
+  "225": {
+    "faculty": "Fakultas Teknik Pertambangan dan Perminyakan",
+    "major": "S2 - Teknik Metalurgi"
+  },
+  "226": {
+    "faculty": "Fakultas Teknik Pertambangan dan Perminyakan",
+    "major": "S2 - Teknik Geotermal"
+  },
+  "227": {
+    "faculty": "Fakultas Ilmu dan Teknologi Kebumian",
+    "major": "S2 - Teknik Air Tanah"
+  },
+  "230": {
+    "faculty": "Fakultas Teknologi Industri",
+    "major": "S2 - Teknik Kimia"
+  },
+  "231": {
+    "faculty": "Fakultas Teknik Mesin dan Dirgantara",
+    "major": "S2 - Teknik Mesin"
+  },
+  "232": {
+    "faculty": "Sekolah Teknik Elektro dan Informatika",
+    "major": "S2 - Teknik Elektro"
+  },
+  "233": {
+    "faculty": "Fakultas Teknologi Industri",
+    "major": "S2 - Teknik Fisika"
+  },
+  "234": {
+    "faculty": "Fakultas Teknologi Industri",
+    "major": "S2 - Teknik dan Manajemen Industri"
+  },
+  "235": {
+    "faculty": "Sekolah Teknik Elektro dan Informatika",
+    "major": "S2 - Informatika"
+  },
+  "236": {
+    "faculty": "Fakultas Teknik Mesin dan Dirgantara",
+    "major": "S2 - Teknik Dirgantara"
+  },
+  "237": {
+    "faculty": "Fakultas Teknik Mesin dan Dirgantara",
+    "major": "S2 - Ilmu dan Teknik Material"
+  },
+  "238": {
+    "faculty": "Fakultas Teknologi Industri",
+    "major": "S2 - Instrumentasi dan Kontrol"
+  },
+  "240": {
+    "faculty": "Sekolah Arsitektur, Perencanaan dan Pengembangan Kebijakan",
+    "major": "S2 - Studi Pembangunan"
+  },
+  "242": {
+    "faculty": "Sekolah Arsitektur, Perencanaan dan Pengembangan Kebijakan",
+    "major": "S2 - Transportasi"
+  },
+  "246": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S2 - Pengajaran Matematika"
+  },
+  "247": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S2 - Pengajaran Fisika"
+  },
+  "248": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S2 - Pengajaran Kimia"
+  },
+  "249": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S2 - Ilmu dan Rekayasa Nuklir"
+  },
+  "250": {
+    "faculty": "Fakultas Teknik Sipil dan Lingkungan",
+    "major": "S2 - Teknik Sipil"
+  },
+  "251": {
+    "faculty": "Fakultas Ilmu dan Teknologi Kebumian",
+    "major": "S2 - Teknik Geodesi dan Geomatika"
+  },
+  "252": {
+    "faculty": "Sekolah Arsitektur, Perencanaan dan Pengembangan Kebijakan",
+    "major": "S2 - Arsitektur"
+  },
+  "253": {
+    "faculty": "Fakultas Teknik Sipil dan Lingkungan",
+    "major": "S2 - Teknik Lingkungan"
+  },
+  "254": {
+    "faculty": "Sekolah Arsitektur, Perencanaan dan Pengembangan Kebijakan",
+    "major": "S2 - Perencanaan Wilayah dan Kota"
+  },
+  "255": {
+    "faculty": "Fakultas Teknik Sipil dan Lingkungan",
+    "major": "S2 - Teknik Kelautan"
+  },
+  "256": {
+    "faculty": "Sekolah Arsitektur, Perencanaan dan Pengembangan Kebijakan",
+    "major": "S2 - Rancang Kota"
+  },
+  "257": {
+    "faculty": "Fakultas Teknik Sipil dan Lingkungan",
+    "major": "S2 - Pengelolaan Infrastruktur Air Bersih dan Sanitasi"
+  },
+  "258": {
+    "faculty": "Fakultas Teknik Sipil dan Lingkungan",
+    "major": "S2 - Pengelolaan Sumberdaya Air (PSDA)"
+  },
+  "269": {
+    "faculty": "Fakultas Teknik Sipil dan Lingkungan",
+    "major": "S2 - Sistem dan Teknik Jalan Raya"
+  },
+  "270": {
+    "faculty": "Fakultas Seni Rupa dan Desain",
+    "major": "S2 - Seni Rupa"
+  },
+  "271": {
+    "faculty": "Fakultas Seni Rupa dan Desain",
+    "major": "S2 - Desain"
+  },
+  "287": {
+    "faculty": "Sekolah Pascasarjana",
+    "major": "S2 - Teknologi Nano"
+  },
+  "288": {
+    "faculty": "Sekolah Arsitektur, Perencanaan dan Pengembangan Kebijakan",
+    "major": "S2 - Perencanaan Kepariwisataan"
+  },
+  "289": {
+    "faculty": "Sekolah Arsitektur, Perencanaan dan Pengembangan Kebijakan",
+    "major": "S2 - Arsitektur Lanskap"
+  },
+  "290": {
+    "faculty": "Sekolah Bisnis dan Manajemen",
+    "major": "S2 - Sains Manajemen"
+  },
+  "291": {
+    "faculty": "Sekolah Bisnis dan Manajemen",
+    "major": "S2 - Administrasi Bisnis"
+  },
+  "293": {
+    "faculty": "Sekolah Bisnis dan Manajemen",
+    "major": "S2 - Administrasi Bisnis (Kampus Jakarta)"
+  },
+  "294": {
+    "faculty": "Fakultas Teknologi Industri",
+    "major": "S2 - Logistik"
+  },
+  "301": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S3 - Matematika"
+  },
+  "302": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S3 - Fisika"
+  },
+  "303": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S3 - Astronomi"
+  },
+  "305": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S3 - Kimia"
+  },
+  "306": {
+    "faculty": "Sekolah Ilmu dan Teknologi Hayati",
+    "major": "S3 - Biologi"
+  },
+  "307": {
+    "faculty": "Sekolah Farmasi",
+    "major": "S3 - Farmasi"
+  },
+  "320": {
+    "faculty": "Fakultas Ilmu dan Teknologi Kebumian",
+    "major": "S3 - Teknik Geologi"
+  },
+  "321": {
+    "faculty": "Fakultas Teknik Pertambangan dan Perminyakan",
+    "major": "S3 - Rekayasa Pertambangan"
+  },
+  "322": {
+    "faculty": "Fakultas Teknik Pertambangan dan Perminyakan",
+    "major": "S3 - Teknik Perminyakan"
+  },
+  "323": {
+    "faculty": "Fakultas Teknik Pertambangan dan Perminyakan",
+    "major": "S3 - Teknik Geofisika"
+  },
+  "324": {
+    "faculty": "Fakultas Ilmu dan Teknologi Kebumian",
+    "major": "S3 - Sains Kebumian"
+  },
+  "330": {
+    "faculty": "Fakultas Teknologi Industri",
+    "major": "S3 - Teknik Kimia"
+  },
+  "331": {
+    "faculty": "Fakultas Teknik Mesin dan Dirgantara",
+    "major": "S3 - Teknik Mesin"
+  },
+  "332": {
+    "faculty": "Sekolah Teknik Elektro dan Informatika",
+    "major": "S3 - Teknik Elektro dan Informatika"
+  },
+  "333": {
+    "faculty": "Fakultas Teknologi Industri",
+    "major": "S3 - Teknik Fisika"
+  },
+  "334": {
+    "faculty": "Fakultas Teknologi Industri",
+    "major": "S3 - Teknik dan Manajemen Industri"
+  },
+  "336": {
+    "faculty": "Fakultas Teknik Mesin dan Dirgantara",
+    "major": "S3 - Teknik Dirgantara"
+  },
+  "337": {
+    "faculty": "Fakultas Teknik Mesin dan Dirgantara",
+    "major": "S3 - Ilmu dan Teknik Material"
+  },
+  "342": {
+    "faculty": "Sekolah Arsitektur, Perencanaan dan Pengembangan Kebijakan",
+    "major": "S3 - Transportasi"
+  },
+  "349": {
+    "faculty": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+    "major": "S3 - Rekayasa Nuklir"
+  },
+  "350": {
+    "faculty": "Fakultas Teknik Sipil dan Lingkungan",
+    "major": "S3 - Teknik Sipil"
+  },
+  "351": {
+    "faculty": "Fakultas Ilmu dan Teknologi Kebumian",
+    "major": "S3 - Teknik Geodesi dan Geomatika"
+  },
+  "352": {
+    "faculty": "Sekolah Arsitektur, Perencanaan dan Pengembangan Kebijakan",
+    "major": "S3 - Arsitektur"
+  },
+  "353": {
+    "faculty": "Fakultas Teknik Sipil dan Lingkungan",
+    "major": "S3 - Teknik Lingkungan"
+  },
+  "354": {
+    "faculty": "Sekolah Arsitektur, Perencanaan dan Pengembangan Kebijakan",
+    "major": "S3 - Perencanaan Wilayah dan Kota"
+  },
+  "370": {
+    "faculty": "Fakultas Seni Rupa dan Desain",
+    "major": "S3 - Ilmu Seni Rupa dan Desain"
+  },
+  "387": {
+    "faculty": "Sekolah Pascasarjana",
+    "major": "S3 - Sains dan Teknologi Nano"
+  },
+  "390": {
+    "faculty": "Sekolah Bisnis dan Manajemen",
+    "major": "S3 - Sains Manajemen"
+  },
+  "800": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "IVC"
+  },
+  "907": {
+    "faculty": "Sekolah Farmasi",
+    "major": "Profesi Apoteker"
+  },
+  "914": {
+    "faculty": "Sekolah Ilmu dan Teknologi Hayati",
+    "major": "PPI - Rekayasa Pertanian"
+  },
+  "915": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "PPI - Rekayasa Kehutanan"
+  },
+  "920": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "PPI - Teknik Geologi"
+  },
+  "921": {
+    "faculty": "Fakultas Teknik Pertambangan dan Perminyakan",
+    "major": "PPI - Teknik Pertambangan"
+  },
+  "922": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "PPI - Teknik Perminyakan"
+  },
+  "923": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "PPI - Teknik Geofisika"
+  },
+  "925": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "PPI - Teknik Metalurgi"
+  },
+  "930": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "PPI - Teknik Kimia"
+  },
+  "931": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "PPI - Teknik Mesin"
+  },
+  "932": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "PPI - Teknik Elektro"
+  },
+  "933": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "PPI - Teknik Fisika"
+  },
+  "934": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "PPI - Teknik Industri"
+  },
+  "936": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "PPI - Teknik Dirgantara"
+  },
+  "937": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "PPI - Teknik Material"
+  },
+  "950": {
+    "faculty": "Fakultas Teknik Sipil dan Lingkungan",
+    "major": "PPI - Teknik Sipil"
+  },
+  "951": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "PPI - Teknik Geodesi dan Geomatika"
+  },
+  "952": {
+    "faculty": "Sekolah Arsitektur, Perencanaan dan Pengembangan Kebijakan",
+    "major": "Profesi Arsitek"
+  },
+  "953": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "PPI - Teknik Lingkungan"
+  },
+  "954": {
+    "faculty": "Sekolah Arsitektur, Perencanaan dan Pengembangan Kebijakan",
+    "major": "PPI - Perencanaan Wilayah dan Kota"
+  },
+  "955": {
+    "faculty": "Non Fakultas/Sekolah",
+    "major": "PPI - Teknik Kelautan"
+  },
+  "999": {
+    "faculty": "Direktorat Pendidikan Non Reguler",
+    "major": "DirdikNR"
+  }
+}

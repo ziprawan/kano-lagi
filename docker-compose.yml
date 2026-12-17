@@ -30,6 +30,21 @@ services:
       postgres:
         condition: service_healthy
 
+  seed:
+    profiles: ["tools"]
+    build: .
+    entrypoint: ["/app/seed"]
+    restart: "no"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TZ: Asia/Jakarta
+      DATABASE_URL: postgres://${POSTGRES_USER:-kano}:${POSTGRES_PASSWORD:-kano}@postgres:5432/${POSTGRES_DB:-kano}?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+
   bot:
     build: .
     entrypoint: ["/app/bot"]
