@@ -1,0 +1,24 @@
+# syntax=docker/dockerfile:1
+
+FROM golang:1.27-alpine AS builder
+
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+
+COPY . .
+RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-w -s" -o /out/bot ./cmd/bot \
+ && CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-w -s" -o /out/migrate ./cmd/migrate
+
+FROM alpine:3
+
+RUN apk add --no-cache ca-certificates tzdata ffmpeg \
+ && adduser -D -H -u 10001 kano
+
+WORKDIR /app
+COPY --from=builder /out/bot /app/bot
+COPY --from=builder /out/migrate /app/migrate
+
+USER kano
+
+ENTRYPOINT ["/app/bot"]

@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Jakarta
+      POSTGRES_USER: ${POSTGRES_USER:-kano}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kano}
+      POSTGRES_DB: ${POSTGRES_DB:-kano}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-kano} -d ${POSTGRES_DB:-kano}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    build: .
+    entrypoint: ["/app/migrate"]
+    command: ["up"]
+    restart: "no"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TZ: Asia/Jakarta
+      DATABASE_URL: postgres://${POSTGRES_USER:-kano}:${POSTGRES_PASSWORD:-kano}@postgres:5432/${POSTGRES_DB:-kano}?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  bot:
+    build: .
+    entrypoint: ["/app/bot"]
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TZ: Asia/Jakarta
+      DATABASE_URL: postgres://${POSTGRES_USER:-kano}:${POSTGRES_PASSWORD:-kano}@postgres:5432/${POSTGRES_DB:-kano}?sslmode=disable
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  pgdata:
