@@ -115,35 +115,10 @@ Aturan emas: **jangan pernah mengedit file SQL migrasi yang sudah pernah dijalan
 
 ---
 
-## Seeding Data, Sinkronisasi Edunex & Cookie SIX
+## Seeding Data & Cookie SIX
 
-### 1. Daftar Kata Wordle (`wordle_words`)
-Jalankan CLI `seed wordle` (mengambil daftar kata umum 5 huruf + kata target `dictionary=wordle` dari WordFinderAPI secara langsung, menormalkan ke huruf kapital, dan melakukan bulk upsert idempoten):
-```bash
-# Melalui Docker Compose (on-demand, tidak berjalan otomatis saat `docker compose up`)
-docker compose run --rm seed wordle
+- **`wordle_words`:** jalankan `docker compose run --rm seed wordle` (atau `go run ./cmd/seed wordle`). Gunakan `--words-file` / `--targets-file` untuk impor offline.
+- **`students`:** atur `EDUNEX_TOKEN` di `.env` (otomatis sinkron tiap tanggal 1 & 16 pukul 03:00 WIB), atau jalankan manual `docker compose run --rm seed students` (`go run ./cmd/seed students`).
+- **`six_subject_map`:** belum di-seed otomatis; tambah manual lewat `.resolve-subject KODE=ID` (akan di-scrape otomatis bersama scraper jadwal SIX nanti).
 
-# Atau lokal
-go run ./cmd/seed wordle
-```
-Flag opsional: `--targets-only`, `--dict <nama>`, `--words-file <path>`, `--targets-file <path>`, `--delay 200ms`, `--dry-run`. Jika `--words-file` atau `--targets-file` diberikan, proses berjalan sepenuhnya offline dari file `.txt`/`.json` atau direktori `.json` tersebut.
-
-### 2. Data Mahasiswa ITB (`students` via Edunex)
-Bot menyinkronkan direktori mahasiswa dari Edunex (`/course/users`, berikut metadata `/course/majors` & `/course/faculties` dengan cadangan peta jurusan tertanam) secara otomatis **setiap tanggal 1 dan 16 pukul 03:00 WIB** (`EDUNEX_SYNC_CRON="0 3 1,16 * *"`, ubah ke `"off"` untuk menonaktifkan):
-- Simpan JWT Edunex di `.env` sebagai `EDUNEX_TOKEN` (mendukung dengan atau tanpa awalan `Bearer `; tidak disimpan di database).
-- Jika terjadi galat autentikasi (`HTTP 401/403`), bot langsung mengirim peringatan DM ke `OWNER_JID`. Bot juga mengirim pengingat pembaruan 30 hari sebelum klaim `exp` JWT kedaluwarsa.
-- Untuk menjalankan sinkronisasi secara manual kapan saja:
-  ```bash
-  docker compose run --rm seed students
-  # atau lokal:
-  go run ./cmd/seed students
-  ```
-
-### 3. Pemetaan Matkul SIX (`six_subject_map`) & Cookie SIX
-`six_subject_map` saat ini belum di-seed otomatis dan direncanakan untuk di-scrape langsung bersama scraper jadwal SIX pada pembaruan berikutnya (tetap dapat ditambah manual via `.resolve-subject KODE=ID`).
-
-Untuk mengatur atau memperbarui cookie SIX (`khongguan`), kirim perintah ini lewat **chat pribadi (DM)** dari akun `OWNER_JID`:
-```text
-.six update <nilai_cookie_khongguan>
-```
-Cookie disimpan di tabel `app_state` dan otomatis diperbarui bila server SIX mengirim cookie rotasi baru.
+Untuk mengatur/memperbarui cookie SIX (`khongguan`), kirim `.six update <cookie>` via **DM** dari `OWNER_JID`.
