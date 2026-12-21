@@ -11,6 +11,9 @@ cmd/
   bot/main.go               # Entrypoint bot (wiring, WA connect, cron, graceful shutdown)
   migrate/main.go           # CLI migrasi goose tertanam (up/down/status/create/reset)
   seed/main.go              # CLI seeding/sinkronisasi on-demand (wordle & students Edunex)
+  updater/main.go           # Daemon host Unix-socket untuk perintah .update (systemd)
+deploy/
+  kano-updater.service      # Template unit systemd untuk layanan host updater
 db/
   migrations/               # Migrasi SQL berversi (jangan edit file yang sudah diterapkan!)
   queries/                  # Query SQL polos yang dibaca oleh sqlc (1 file per domain)
@@ -20,6 +23,7 @@ internal/
   platform/                 # Config env, HTTP client (+ SSRF guard), WIB clock, cron scheduler
   wa/                       # Wrapper whatsmeow (context-aware, JID LID/PN, unwrap, reply, events)
   bot/                      # Parser argumen, router + middleware (DM/grup/admin/owner/game), help & ping
+  updater/                  # Protokol, runner Git/Docker Compose, server & client Unix socket (stdlib-only)
   feature/
     identity/               # Sinkronisasi kontak, grup, peserta + cache & perintah .rg
     sticker/                # .stk (statis/animasi), .stkline (LINE Store), WebP EXIF builder
@@ -28,6 +32,7 @@ internal/
     sawit/                  # Game grup .sawit (grow, attack, transfer, leaderboard, stat)
     wordle/                 # Game .wordle harian (5 huruf Inggris, papan JPEG, seeder WordFinderAPI)
     utility/                # .confess/.confesstarget, .enable/.disable, .ta, .redirect
+    updater/                # Perintah owner .update + konfirmasi pasca-restart via app_state
     six/                    # .six (follow/unfollow/list/reminder/unreminder/update), .resolve-subject, & cron
 ```
 
@@ -122,3 +127,28 @@ Aturan emas: **jangan pernah mengedit file SQL migrasi yang sudah pernah dijalan
 - **`six_subject_map`:** belum di-seed otomatis; tambah manual lewat `.resolve-subject KODE=ID` (akan di-scrape otomatis bersama scraper jadwal SIX nanti).
 
 Untuk mengatur/memperbarui cookie SIX (`khongguan`), kirim `.six update <cookie>` via **DM** dari `OWNER_JID`.
+
+---
+
+## Pembaruan Bot Otomatis (`.update` + `systemd`)
+
+Perintah `.update` (khusus `OWNER_JID`) memeriksa commit baru di `origin/main` lewat daemon host `kano-updater` (Unix socket). Jika sudah terbaru, proses langsung berhenti; jika ada pembaruan, daemon menjalankan `git pull --ff-only`, build ulang `migrate` & `bot`, `migrate up`, dan restart `bot` dengan konfirmasi otomatis saat bot kembali online.
+
+Setup sekali di VPS:
+
+```bash
+# 1. Tambahkan token acak ke .env
+echo "UPDATER_TOKEN=\"$(openssl rand -hex 32)\"" >> .env
+
+# 2. Build binary host kano-updater menggunakan Docker (tidak butuh Go 1.27 di host)
+mkdir -p "$HOME/.local/bin"
+docker build --target updater-bin --output type=local,dest="$HOME/.local/bin" .
+
+# 3. Pasang & aktifkan unit systemd (sesuaikan User/path di deploy/kano-updater.service bila perlu)
+sudo cp deploy/kano-updater.service /etc/systemd/system/kano-updater.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now kano-updater
+
+# 4. Bangun ulang & jalankan bot agar socket /run/kano-updater terpasang
+docker compose up -d --build
+```

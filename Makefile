@@ -9,11 +9,13 @@ build:
 	go build -o build/bot ./cmd/bot
 	go build -o build/migrate ./cmd/migrate
 	go build -o build/seed ./cmd/seed
+	go build -o build/updater ./cmd/updater
 
 build-linux:
 	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-w -s" -o build/bot-linux ./cmd/bot
 	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-w -s" -o build/migrate-linux ./cmd/migrate
 	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-w -s" -o build/seed-linux ./cmd/seed
+	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-w -s" -o build/updater-linux ./cmd/updater
 
 vet:
 	go vet ./...

@@ -32,6 +32,8 @@ type Config struct {
 	SixSyncCron         string // "off" disables hourly sync
 	EdunexToken         string
 	EdunexSyncCron      string // "off" disables twice-monthly student sync
+	UpdaterSocket       string
+	UpdaterToken        string
 	FFmpegPath          string
 	FFprobePath         string
 	DBMaxConns          int32
@@ -122,6 +124,8 @@ func LoadConfig() (*Config, error) {
 		SixSyncCron:         sixSyncCron,
 		EdunexToken:         strings.TrimSpace(os.Getenv("EDUNEX_TOKEN")),
 		EdunexSyncCron:      edunexSyncCron,
+		UpdaterSocket:       strings.TrimSpace(os.Getenv("UPDATER_SOCKET")),
+		UpdaterToken:        strings.TrimSpace(os.Getenv("UPDATER_TOKEN")),
 		FFmpegPath:          ffmpegPath,
 		FFprobePath:         ffprobePath,
 		DBMaxConns:          int32(dbMaxConns),

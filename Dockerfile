@@ -11,6 +11,12 @@ RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-w -s" -o /out/bot ./c
  && CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-w -s" -o /out/migrate ./cmd/migrate \
  && CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-w -s" -o /out/seed ./cmd/seed
 
+FROM builder AS updater-builder
+RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-w -s" -o /out/kano-updater ./cmd/updater
+
+FROM scratch AS updater-bin
+COPY --from=updater-builder /out/kano-updater /kano-updater
+
 FROM alpine:3
 
 RUN apk add --no-cache ca-certificates tzdata ffmpeg \

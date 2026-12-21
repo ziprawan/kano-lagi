@@ -21,6 +21,7 @@ import (
 	"kano/internal/feature/sawit"
 	"kano/internal/feature/six"
 	"kano/internal/feature/sticker"
+	updaterfeat "kano/internal/feature/updater"
 	"kano/internal/feature/utility"
 	"kano/internal/feature/viewonce"
 	"kano/internal/feature/wordle"
@@ -90,10 +91,13 @@ func run() error {
 	if err := sixFeat.Service().Fetcher().SeedCookieIfEmpty(rootCtx, cfg.SixCookie); err != nil {
 		log.Warn("gagal menyimpan SIX_COOKIE awal ke app_state", "err", err)
 	}
+	updaterFeat := updaterfeat.New(db, waClient, cfg.OwnerJID, cfg.UpdaterSocket, cfg.UpdaterToken, rootCtx, log)
+	updaterFeat.Register(botRouter)
 
 	eventRouter := wa.NewEventRouter(rootCtx, waClient, log, cfg.MaxConcurrentEvents, cfg.DumpEvents)
 	eventRouter.OnMessage(botRouter.HandleMessage)
 	idSvc.RegisterEvents(eventRouter)
+	eventRouter.OnConnected(updaterFeat.NotifyPendingUpdate)
 	rawClient.AddEventHandler(eventRouter.Handle)
 
 	sched := platform.NewScheduler(rootCtx, log)

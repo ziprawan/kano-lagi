@@ -1,0 +1,27 @@
+[Unit]
+Description=Kano Bot Host Updater (Unix socket)
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+User=ajos
+Group=ajos
+SupplementaryGroups=docker
+WorkingDirectory=/home/ajos/kano-lagi
+EnvironmentFile=-/home/ajos/kano-lagi/.env
+RuntimeDirectory=kano-updater
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+ExecStart=/home/ajos/.local/bin/kano-updater \
+  --repo /home/ajos/kano-lagi \
+  --socket /run/kano-updater/updater.sock \
+  --branch main \
+  --remote origin
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

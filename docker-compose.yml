@@ -55,6 +55,9 @@ services:
     environment:
       TZ: Asia/Jakarta
       DATABASE_URL: postgres://${POSTGRES_USER:-kano}:${POSTGRES_PASSWORD:-kano}@postgres:5432/${POSTGRES_DB:-kano}?sslmode=disable
+      UPDATER_SOCKET: ${UPDATER_SOCKET:-/run/kano-updater/updater.sock}
+    volumes:
+      - ${UPDATER_SOCKET_DIR:-/run/kano-updater}:/run/kano-updater
     depends_on:
       migrate:
         condition: service_completed_successfully
