@@ -174,18 +174,10 @@ func (b *Builder) makeAnimated(ctx context.Context, mediaBytes []byte) ([]byte, 
 		return nil, err
 	}
 
-	vf := "scale=512:512:force_original_aspect_ratio=decrease,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=0x00000000,fps=15"
 	var last []byte
 	for _, q := range []string{"50", "30", "15"} {
 		var stderr bytes.Buffer
-		cmd := exec.CommandContext(ctx, b.ffmpegPath,
-			"-y", "-v", "error", "-i", inPath,
-			"-vf", vf,
-			"-c:v", "libwebp", "-lossless", "0", "-q:v", q,
-			"-loop", "0", "-preset", "default", "-an", "-vsync", "0",
-			"-pix_fmt", "yuva420p",
-			outPath,
-		)
+		cmd := exec.CommandContext(ctx, b.ffmpegPath, animatedFFmpegArgs(inPath, outPath, q)...)
 		cmd.Stderr = &stderr
 		if err := cmd.Run(); err != nil {
 			return nil, fmt.Errorf("konversi video ke stiker gagal: %s", stderr.String())
@@ -203,6 +195,18 @@ func (b *Builder) makeAnimated(ctx context.Context, mediaBytes []byte) ([]byte, 
 		return nil, errors.New("hasil konversi stiker animasi kosong")
 	}
 	return last, nil
+}
+
+func animatedFFmpegArgs(inPath, outPath, quality string) []string {
+	const vf = "scale=512:512:force_original_aspect_ratio=decrease,format=rgba,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=0x00000000,fps=15"
+	return []string{
+		"-y", "-v", "error", "-i", inPath,
+		"-vf", vf,
+		"-c:v", "libwebp_anim", "-lossless", "0", "-q:v", quality,
+		"-loop", "0", "-preset", "default", "-an", "-fps_mode", "passthrough",
+		"-pix_fmt", "yuva420p",
+		outPath,
+	}
 }
 
 func (b *Builder) checkDuration(ctx context.Context, inPath string) error {
